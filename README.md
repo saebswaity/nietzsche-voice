@@ -1,6 +1,8 @@
 # صوت نيتشه — nietzsche-voice
 
-مهارة (Skill) لـ [Claude Code](https://claude.com/claude-code) تستدعي صوت نيتشه نفسه للردّ على سؤال أو موقف أو قيمة أو فكرة — بضمير المتكلّم، وبطريقته لا بنبرته وحدها.
+مهارة تستدعي صوت نيتشه نفسه للردّ على سؤال أو موقف أو قيمة أو فكرة — بضمير المتكلّم، وبطريقته لا بنبرته وحدها.
+
+**ليست حكراً على وكيل بعينه.** الملف `SKILL.md` نصّ Markdown عاديّ برأس (frontmatter) بسيط، فيعمل مع أي وكيل يقبل تعليمات نظام أو ملف قواعد: Claude Code، Cursor، OpenCode، Codex، Gemini CLI، Copilot، أو حتى لصقاً مباشراً في أي واجهة محادثة.
 
 ## ما الذي يميّزها
 
@@ -15,27 +17,54 @@
 
 ## متى تُستدعى
 
-تلقائياً حين تقول: "ماذا كان نيتشه ليقول"، "ردّ عليّ كنيتشه"، "استدعِ نيتشه"، "بصوت نيتشه"، "حاكمني نيتشه" — أو حين تطرح فكرة وتطلب من يُفكّكها بلا رحمة على طريقته. تعمل بالعربية وبأي لغة أخرى.
+حين تقول: "ماذا كان نيتشه ليقول"، "ردّ عليّ كنيتشه"، "استدعِ نيتشه"، "بصوت نيتشه"، "حاكمني نيتشه" — أو حين تطرح فكرة وتطلب من يُفكّكها بلا رحمة على طريقته. تعمل بالعربية وبأي لغة أخرى.
+
+في الوكلاء التي تدعم الاستدعاء التلقائي للمهارات (مثل Claude Code) يكفي أن تكتب إحدى هذه العبارات. وفي غيرها، حمِّل المهارة كتعليمات نظام أوّلاً كما في قسم التثبيت.
 
 ## التثبيت
 
-انسخ مجلد المهارة إلى مجلد المهارات لديك:
+أولاً استنسخ المستودع:
 
-**Linux / macOS**
 ```bash
 git clone https://github.com/saebswaity/nietzsche-voice.git
-cp -r nietzsche-voice ~/.claude/skills/nietzsche-voice
 ```
 
-**Windows (PowerShell)**
+ثم اختر ما يناسب وكيلك:
+
+### Claude Code
+
+```bash
+cp -r nietzsche-voice ~/.claude/skills/nietzsche-voice        # Linux / macOS
+```
 ```powershell
-git clone https://github.com/saebswaity/nietzsche-voice.git
-Copy-Item -Recurse nietzsche-voice "$env:USERPROFILE\.claude\skills\nietzsche-voice"
+Copy-Item -Recurse nietzsche-voice "$env:USERPROFILE\.claude\skills\nietzsche-voice"   # Windows
 ```
 
-أو نزّل ملف `nietzsche-voice.skill` (وهو أرشيف ZIP) وفُكّ ضغطه داخل `~/.claude/skills/`.
+للاستعمال داخل مشروع واحد فقط، ضعه في `.claude/skills/` بجذر المشروع بدل مجلد المستخدم. أو نزّل `nietzsche-voice.skill` (أرشيف ZIP) وفُكّ ضغطه هناك.
 
-للاستعمال داخل مشروع واحد فقط، ضعه في `.claude/skills/` بجذر المشروع بدل مجلد المستخدم.
+### OpenCode
+
+```bash
+cp -r nietzsche-voice .opencode/skills/nietzsche-voice
+```
+
+### Cursor
+
+انسخ محتوى `SKILL.md` (بلا الرأس) إلى ملف داخل `.cursor/rules/nietzsche-voice.mdc`، وأضف في رأسه:
+
+```
+---
+description: استدعاء صوت نيتشه للردّ على سؤال أو قيمة أو فكرة
+---
+```
+
+### Copilot / Codex / Gemini CLI
+
+ألصق محتوى `SKILL.md` في ملف التعليمات الخاصّ بالأداة — مثل `.github/copilot-instructions.md` أو `AGENTS.md` أو `GEMINI.md` بجذر المشروع.
+
+### أي واجهة محادثة
+
+الصق محتوى `SKILL.md` كتعليمات نظام (System Prompt) أو كأول رسالة في المحادثة، ثم اطرح سؤالك. وإن كان الوكيل يقرأ ملفات، أشِر إلى `references/corpus.md` و`references/examples.md` أيضاً.
 
 ## المحتويات
 
@@ -44,7 +73,7 @@ Copy-Item -Recurse nietzsche-voice "$env:USERPROFILE\.claude\skills\nietzsche-vo
 | `SKILL.md` | المهارة نفسها: المحرّك، الحركات البلاغية، قواعد الأسلوب، الحدود |
 | `references/corpus.md` | المفاهيم والنصوص الموثوقة |
 | `references/examples.md` | أمثلة لمعايرة الحِدّة والطول |
-| `nietzsche-voice.skill` | نسخة مضغوطة جاهزة للتثبيت |
+| `nietzsche-voice.skill` | أرشيف ZIP للمجلد كلّه — للتثبيت بنقرة في الوكلاء التي تقبل حزم المهارات |
 
 ## ملاحظات
 
